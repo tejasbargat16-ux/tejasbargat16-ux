@@ -34,7 +34,8 @@ jobs:
 
       - name: Commit if changed
         run: |
-          git add site/data/contributions.json assets/contribution-snake.svg site/assets/contribution-snake.svg
+          git add site/data/contributions.json
+          [ -f assets/contribution-snake.svg ] && git add assets/contribution-snake.svg site/assets/contribution-snake.svg || true
           if git diff --cached --quiet; then
             echo "No changes."
             exit 0
