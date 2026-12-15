@@ -59,3 +59,4 @@ jobs:
           git commit -m "chore: refresh profile contribution graphics"
           # Pages deploys after this workflow completes and reads the new main commit.
           git push
+          echo "Contribution snapshot committed as $(git rev-parse --short HEAD)." >> "$GITHUB_STEP_SUMMARY"
