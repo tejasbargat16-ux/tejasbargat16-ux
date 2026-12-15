@@ -37,9 +37,7 @@ const siteAssetsDir = path.join(__dirname, "site", "assets");
 fs.mkdirSync(siteAssetsDir, { recursive: true });
 const assetsDir = path.join(__dirname, "assets");
 if (fs.existsSync(assetsDir)) {
-  for (const file of fs.readdirSync(assetsDir)) {
-    fs.copyFileSync(path.join(assetsDir, file), path.join(siteAssetsDir, file));
-  }
+  fs.cpSync(assetsDir, siteAssetsDir, { recursive: true });
   console.log("📦 Synced assets → site/assets/ for web deployment.");
 }
 

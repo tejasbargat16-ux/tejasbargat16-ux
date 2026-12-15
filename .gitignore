@@ -7,3 +7,5 @@ Thumbs.db
 portfolio/node_modules/
 portfolio/dist/
 site/portfolio/
+preview/
+scripts/__pycache__/

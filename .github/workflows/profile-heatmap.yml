@@ -1,10 +1,20 @@
-name: Refresh profile heatmap
+name: Refresh profile contribution graphics
 
 on:
   schedule:
     # Daily at 05:30 UTC
     - cron: "30 5 * * *"
   workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/profile-heatmap.yml
+      - profile.json
+      - generate.mjs
+      - scripts/fetch-contributions.mjs
+      - scripts/render-profile.py
+      - scripts/city.py
+      - scripts/fish.py
 
 permissions:
   contents: write
@@ -23,18 +33,22 @@ jobs:
         with:
           node-version: 22
 
-      # Public calendar data only; no token is written anywhere.
       - name: Fetch contributions
         env:
           GH_USERNAME: ${{ github.repository_owner }}
-        run: node scripts/fetch-contributions.mjs
+        run: node scripts/fetch-contributions.mjs --strict
 
       - name: Render heatmap SVG & sync assets
         run: node generate.mjs
 
+      - name: Render contribution city and fish tank
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/render-profile.py site/data/contributions.json
+
       - name: Commit if changed
         run: |
-          git add site/data/contributions.json
+          git add site/data/contributions.json profile/city-3d.svg profile/fish.svg
           [ -f assets/contribution-snake.svg ] && git add assets/contribution-snake.svg site/assets/contribution-snake.svg || true
           if git diff --cached --quiet; then
             echo "No changes."
@@ -42,5 +56,5 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "chore: refresh contribution heatmap"
+          git commit -m "chore: refresh profile contribution graphics"
           git push

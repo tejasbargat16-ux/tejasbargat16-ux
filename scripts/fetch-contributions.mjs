@@ -8,7 +8,8 @@
  *   github.com/users/<login>/contributions (no auth needed).
  *
  * If both fail, the existing snapshot is left untouched and the script
- * exits 0 so a deploy never breaks because of a network hiccup.
+ * exits 0 so a deploy never breaks because of a network hiccup. Use
+ * --strict when downstream assets require a fresh snapshot.
  *
  * Env: GH_USERNAME (default tejasbargat16-ux), GH_TOKEN (optional),
  *      OUTPUT_PATH (default site/data/contributions.json)
@@ -49,8 +50,10 @@ async function viaPublicCalendar() {
   // keyed to the cell id they describe.
   const counts = new Map();
   for (const m of html.matchAll(/<tool-tip[^>]*\bfor="([^"]+)"[^>]*>([^<]*)</g)) {
-    const n = m[2].trim().match(/^(\d+)\s+contribution/);
-    counts.set(m[1], n ? Number(n[1]) : 0);
+    const message = m[2].trim();
+    const n = message.match(/^([\d,]+)\s+contributions?\s+on\b/i);
+    if (n) counts.set(m[1], Number(n[1].replaceAll(",", "")));
+    else if (/^No contributions\s+on\b/i.test(message)) counts.set(m[1], 0);
   }
 
   const days = [];
@@ -59,7 +62,12 @@ async function viaPublicCalendar() {
     const date = tag.match(/data-date="([^"]+)"/)?.[1];
     const id = tag.match(/\bid="([^"]+)"/)?.[1];
     const level = Number(tag.match(/data-level="(\d)"/)?.[1] ?? 0);
-    if (date) days.push({ date, count: counts.get(id) ?? 0, level });
+    if (!date) continue;
+    const count = counts.get(id);
+    if (count === undefined || (count === 0) !== (level === 0)) {
+      throw new Error(`Could not verify the contribution count for ${date}`);
+    }
+    days.push({ date, count, level });
   }
   if (days.length < 300) throw new Error(`Only parsed ${days.length} days`);
   return days.sort((a, b) => a.date.localeCompare(b.date));
@@ -78,6 +86,7 @@ async function main() {
       days = await viaPublicCalendar();
       method = "public GitHub contribution calendar";
     } catch (err2) {
+      if (process.argv.includes("--strict")) throw err2;
       console.warn(`Could not refresh contributions (${err2.message}); keeping existing snapshot.`);
       return;
     }

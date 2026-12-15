@@ -1,0 +1,78 @@
+{
+  "username": "tejasbargat16-ux",
+  "name": "Tejas Bargat",
+  "accent": "#d7ff3c",
+  "roles": [
+    "ECE student",
+    "Software & embedded systems",
+    "AI projects"
+  ],
+  "chips": [
+    "@tejasbargat16-ux",
+    "Maharashtra, India"
+  ],
+  "headlines": [
+    "From circuits to software.",
+    "Building AI and IoT projects.",
+    "Learning in public, one repo at a time."
+  ],
+  "about": "I study Electronics and Communication Engineering at TGPCET with a CSE minor. Building AI tools, web apps, and embedded hardware.",
+  "links": [
+    {
+      "kind": "website",
+      "label": "Portfolio",
+      "handle": "Tejas 2.0",
+      "url": "https://tejasbargat16-ux.github.io/tejasbargat16-ux/portfolio/"
+    },
+    {
+      "kind": "linkedin",
+      "label": "LinkedIn",
+      "handle": "Tejas Bargat",
+      "url": "https://www.linkedin.com/in/tejas-bargat-9ab8523b0/"
+    },
+    {
+      "kind": "github",
+      "label": "GitHub",
+      "handle": "@tejasbargat16-ux",
+      "url": "https://github.com/tejasbargat16-ux"
+    }
+  ],
+  "work_subtitle": "AI, hardware, and software",
+  "projects": [
+    {
+      "repo": "Nexus-AIOS",
+      "description": "An early Linux-based OS project for natural-language control.",
+      "language": "Python",
+      "language_color": "#3572A5"
+    },
+    {
+      "repo": "water-tank-auto-controller",
+      "description": "Arduino and ESP32 water-level monitoring with automatic pump control.",
+      "language": "C++",
+      "language_color": "#f34b7d"
+    },
+    {
+      "repo": "campuscareai_edition",
+      "description": "A Flutter and FastAPI app for reporting and triaging campus issues.",
+      "language": "Dart",
+      "language_color": "#00B4AB"
+    },
+    {
+      "repo": "JavaScript-Learning-Journey",
+      "description": "Exercises and small projects covering JavaScript, the DOM, and APIs.",
+      "language": "JavaScript",
+      "language_color": "#f1e05a"
+    }
+  ],
+  "tools": [
+    "python",
+    "java",
+    "js",
+    "cpp",
+    "react",
+    "fastapi",
+    "arduino",
+    "linux",
+    "git"
+  ]
+}
